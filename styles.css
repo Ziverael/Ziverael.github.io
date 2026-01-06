@@ -1,0 +1,157 @@
+:root {
+    --bg: #0f172a;
+    --card: #111827;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.15);
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1e293b, var(--bg));
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    padding: 4rem 1.5rem 3rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+header p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+section {
+    background: linear-gradient(
+    180deg,
+    var(--card),
+    rgba(17, 24, 39, 0.8)
+    );
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+    120deg,
+    transparent,
+    var(--accent-soft),
+    transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+section:hover::before {
+    opacity: 1;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 0.6rem;
+}
+
+ul {
+    padding-left: 1.2rem;
+    margin: 0.5rem 0 0;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+.skills span {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    margin: 0.25rem;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+    cursor: default;
+}
+
+.skills span:hover {
+    transform: scale(1.1);
+    background: rgba(56, 189, 248, 0.3);
+}
+
+.contact a {
+    color: var(--accent);
+    text-decoration: none;
+    position: relative;
+}
+
+.contact a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.contact a:hover::after {
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: reveal 0.8s ease forwards;
+}
+
+@keyframes reveal {
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+}
